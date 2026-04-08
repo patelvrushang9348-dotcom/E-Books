@@ -1,0 +1,160 @@
+/* 1. Navbar Container - Deep Dark Glass */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 75px;
+    background: #0f172a; /* Deep Navy/Slate */
+    border-bottom: 1px solid #1e293b;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+/* 2. Brand Section */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.5px;
+}
+
+.brand span {
+    color: #818cf8; /* Soft Violet */
+}
+
+/* 3. Navigation Links */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #818cf8;
+}
+
+.nav-link.admin {
+    background: rgba(129, 140, 248, 0.1);
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #818cf8;
+}
+
+/* 4. Guest Buttons (Login/Signup) */
+.signup-btn {
+    background: #818cf8;
+    color: #ffffff;
+    padding: 10px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(129, 140, 248, 0.3);
+    transition: all 0.3s;
+}
+
+.signup-btn:hover {
+    background: #6366f1;
+    transform: translateY(-2px);
+}
+
+/* 5. User Avatar & Dynamic Dropdown */
+.avatar {
+    width: 42px;
+    height: 42px;
+    background: #1e293b;
+    border: 2px solid #334155;
+    color: #818cf8;
+    border-radius: 10px; /* Squircle shape */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.avatar:hover {
+    border-color: #818cf8;
+    background: rgba(129, 140, 248, 0.05);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    width: 260px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    z-index: 1100;
+}
+
+.dropdown-header {
+    padding: 15px;
+    text-align: center;
+}
+
+.dropdown-header strong {
+    display: block;
+    color: #f8fafc;
+    font-size: 0.9rem;
+}
+
+.dropdown-header .role {
+    font-size: 0.7rem;
+    background: #1e293b;
+    color: #818cf8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 5px;
+    display: inline-block;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 12px 15px;
+    color: #94a3b8;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+    font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.logout {
+    width: 100%;
+    margin-top: 5px;
+    color: #f87171 !important; /* Soft Red */
+    border-top: 1px solid #1e293b !important;
+    border-radius: 0;
+}
+
+/* 6. Mobile Responsiveness */
+@media (max-width: 850px) {
+    .navbar { padding: 0 20px; }
+    .nav-right .nav-link:not(.admin) { display: none; }
+    .mobile-links { display: block; }
+}

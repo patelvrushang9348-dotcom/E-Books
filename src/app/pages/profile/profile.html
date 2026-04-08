@@ -1,0 +1,53 @@
+<div class="profile-wrapper">
+
+  <div class="profile-container">
+
+    <h2 class="page-title">My Profile</h2>
+    <button class="back-btn" (click)="goBack()">
+   <span class="arrow">←</span>
+    Back
+    </button>
+    <!-- Toasts -->
+    <div class="toast success" *ngIf="success">✅ {{ success }}</div>
+    <div class="toast error" *ngIf="error">❌ {{ error }}</div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading">Loading profile…</div>
+
+    <!-- View Mode -->
+    <div *ngIf="!editMode && !loading" class="profile-card">
+      <div class="profile-row">
+        <span>Name</span>
+           <strong>{{ user.name }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Email</span>
+        <strong>{{ user.email }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Role</span>
+        <strong class="role">{{ user.role }}</strong>
+      </div>
+
+      <button class="primary-btn" (click)="enableEdit()">Edit Profile</button>
+    </div>
+
+    <!-- Edit Mode -->
+    <div *ngIf="editMode" class="profile-card">
+      <label>Name</label>
+      <input [(ngModel)]="user.name" placeholder="Enter the name" />
+
+      <!-- <label>Email</label>
+      <input [(ngModel)]="user.email" /> -->
+
+      <div class="button-row">
+        <button class="primary-btn" (click)="save()">Save</button>
+        <button class="secondary-btn" (click)="cancel()">Cancel</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,30 @@
+<div class="contact-container">
+  <h2>Contact Messages</h2>
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Loading messages...
+  </div>
+  <!-- No Messages -->
+  <div *ngIf="!loading && contact.length === 0" class="no-data">
+    No contact messages found
+  </div>
+  <!-- Messages Table -->
+  <table *ngIf="!loading && contact.length > 0" class="contact-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let contact of contact">
+        <td>{{ contact.name }}</td>
+        <td>{{ contact.email }}</td>
+        <td>{{ contact.message }}</td>
+        <td>{{ contact.createdAt | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

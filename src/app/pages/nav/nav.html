@@ -1,0 +1,77 @@
+<header class="navbar">
+
+  <!-- LEFT -->
+  <div class="brand">
+    📚 <span>E-Books</span>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="nav-right">
+
+    <!-- LOGGED IN -->
+    <ng-container *ngIf="(auth.user$ | async) as user; else guest">
+
+      <!-- DESKTOP LINKS -->
+      <a routerLink="/books" class="nav-link">Home</a>
+      <a routerLink="/contact" class="nav-link">Contact</a>
+      <a routerLink="/home" class="nav-link">Books Categories</a>
+
+      <a
+        *ngIf="user.role === 'admin'"
+        routerLink="/admin/dashboard"
+        class="nav-link admin">
+        Admin
+      </a>
+
+      <!-- USER AVATAR -->
+      <div class="avatar-wrapper">
+        <div class="avatar" (click)="toggleMenu()">
+          {{ user.email[0] | uppercase }}
+        </div>
+
+        <!-- DROPDOWN -->
+        <div class="user-dropdown" *ngIf="menuOpen">
+
+          <!-- MOBILE NAV LINKS -->
+          <div class="mobile-links">
+            <a routerLink="/home" class="dropdown-item" (click)="closeMenu()">🏠 Home</a>
+            <a routerLink="/contact" class="dropdown-item" (click)="closeMenu()">📞 Contact</a>
+            <a routerLink="/books" class="dropdown-item" (click)="closeMenu()">📚 Books</a>
+
+
+            <a
+              *ngIf="user.role === 'admin'"
+              routerLink="/admin/dashboard"
+              class="dropdown-item admin"
+              (click)="closeMenu()">
+              🛠 Admin
+            </a>
+
+            <div class="divider"></div>
+          </div>
+
+          <!-- USER INFO -->
+          <div class="dropdown-header">
+            <strong>{{ user.email }}</strong>
+            <span class="role">{{ user.role }}</span>
+          </div>
+
+          <a routerLink="/profile" class="dropdown-item" (click)="closeMenu()">👤 Profile</a>
+          <a routerLink="/settings" class="dropdown-item" (click)="closeMenu()">⚙️ Settings</a>
+
+          <div class="divider"></div>
+
+          <button class="dropdown-item logout" (click)="auth.logout()">🚪 Logout</button>
+        </div>
+      </div>
+
+    </ng-container>
+
+    <!-- GUEST -->
+    <ng-template #guest>
+      <a routerLink="/login" class="nav-link">Login</a>
+      <a routerLink="/signup" class="signup-btn">Signup</a>
+    </ng-template>
+
+  </div>
+</header>

@@ -1,0 +1,86 @@
+<div class="container text-center mt-40">
+    <h1>Welcome to the E-Books </h1>
+    <p>Start the Journey With Us For Free Reading</p>
+</div>
+<div>
+   <input type="search" name="search" id="search" placeholder="Search for books..." 
+           class="form-control w-50 mx-auto d-block mb-5"
+           [(ngModel)]="searchTerm"
+           >
+</div>
+
+<div class="reader-layout">
+
+  <!-- BOOK SECTION -->
+  <div class="books-section" [class.half]="pdfUrl">
+
+
+
+    <div class="books-grid">
+
+      <div class="book-card" *ngFor="let b of filteredBooks">
+
+        <div class="book-inner">
+
+          <!-- FRONT -->
+          <div class="book-front">
+
+            <img
+              [src]="'http://localhost:3000' + b.coverImage"
+            />
+
+          </div>
+
+
+          <!-- BACK -->
+          <div class="book-back">
+
+            <h3>{{ b.title }}</h3>
+
+            <p>{{ b.author }}</p>
+
+            <p>{{ b.description }}</p>
+
+
+            <button class="btn btn-primary"  (click)="openPDF(b)">
+              📖 Read
+            </button>
+
+
+            <button class="btn btn-danger"  (click)="download(b)">
+              ⬇ Download
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PDF SECTION -->
+  <div class="pdf-section" *ngIf="pdfUrl">
+
+    <button
+      class="close-btn"
+      (click)="closePDF()">
+
+      ❌ Close
+
+    </button>
+
+
+    <iframe
+      [src]="pdfUrl">
+
+    </iframe>
+
+  </div>
+
+
+</div>

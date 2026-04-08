@@ -1,0 +1,52 @@
+<div class="upload-card">
+  <h2>Edit Book</h2>
+  <div class="success" *ngIf="message">
+    {{ message }}
+  </div>
+  <div class="error" *ngIf="error">
+    {{ error }}
+  </div>
+  <input
+    type="text"
+    placeholder="Book Title"
+    [(ngModel)]="title"
+    name="title"
+  >
+  <input
+    type="text"
+    placeholder="Author"
+    [(ngModel)]="author"
+    name="author"
+  >
+  <textarea
+    placeholder="Description"
+    [(ngModel)]="description"
+    name="description"
+  ></textarea>
+  <select
+    [(ngModel)]="category"
+    name="category"
+  >
+
+    <option value="bca">BCA</option>
+
+    <option value="bcom">BCOM</option>
+
+    <option value="mca">MCA</option>
+
+  </select>
+
+  <label>Cover Photo:</label>
+  <input type="file" accept="image/*" (change)="onCoverPhotoSelected($event)">
+
+  <label>PDF:</label>
+  <input type="file" accept=".pdf" (change)="onPdfSelected($event)">
+
+  <button type="button" (click)="updateBook()">
+
+    Update Book
+
+  </button>
+
+
+</div>

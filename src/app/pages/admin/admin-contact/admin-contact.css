@@ -1,0 +1,54 @@
+.contact-container {
+
+  padding: 20px;
+
+}
+
+
+h2 {
+
+  margin-bottom: 20px;
+
+}
+
+
+.contact-table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+}
+
+
+.contact-table th,
+.contact-table td {
+
+  border: 1px solid #ddd;
+
+  padding: 10px;
+
+}
+
+
+.contact-table th {
+
+  background-color: #007bff;
+
+  color: white;
+
+}
+
+
+.loading {
+
+  color: blue;
+
+}
+
+
+.no-data {
+
+  color: red;
+
+}

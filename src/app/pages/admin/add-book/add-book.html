@@ -1,0 +1,25 @@
+<div class="upload-card">
+  <h2>Add New Book</h2>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="success" *ngIf="message">{{ message }}</div>
+
+  <input type="text" placeholder="Book Title" [(ngModel)]="title" [disabled]="isUploading">
+
+  <input type="text" placeholder="Author" [(ngModel)]="author" [disabled]="isUploading">
+
+  <textarea placeholder="Description" [(ngModel)]="description" [disabled]="isUploading"></textarea>
+
+  <select [(ngModel)]="category" [disabled]="isUploading">
+  <option value="">Select Category</option>
+  <option value="bca">BCA</option>
+  <option value="bcom">BCOM</option>
+  <option value="mca">MCA</option>
+</select>
+
+
+  <input placeholder="PDF File" type="file" (change)="onFileSelected($event)" accept="application/pdf" [disabled]="isUploading">
+  <input placeholder="Cover Image" type="file" (change)="onCoverSelected($event)" accept="image/*" [disabled]="isUploading">
+
+  <button [disabled]="isUploading" (click)="uploadBook()">{{ isUploading ? 'Uploading...' : 'Upload Book' }}</button> 
+</div>

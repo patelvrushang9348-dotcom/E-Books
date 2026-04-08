@@ -1,0 +1,31 @@
+<h2 class="title" style="margin-top: 10px;"><img src="https://media.tenor.com/HZ5ZqVk4boMAAAAi/reading-read.gif" alt="no image" style="height: 90px;">M CA Books</h2>
+<div class="books-grid">
+
+  <div class="book-card" *ngFor="let b of books">
+    <div class="book-inner">
+
+      <!-- FRONT -->
+      <div class="book-front">
+        <img
+          [src]="'http://localhost:3000' + b.coverImage"
+          alt="Cover"
+        />
+      </div>
+
+      <!-- BACK -->
+      <div class="book-back">
+        <h3>{{ b.title }}</h3>
+        <p class="author">{{ b.author }}</p>
+        <p class="desc">{{ b.description }}</p>
+        <p class="category" style="text-transform: uppercase;">{{ b.category }}</p>
+
+        <div class="buttons">
+          <button (click)="open(b)">📖 Read</button>
+          <button (click)="download(b)">⬇ Download</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

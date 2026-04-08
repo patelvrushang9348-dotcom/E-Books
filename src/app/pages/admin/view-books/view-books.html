@@ -1,0 +1,45 @@
+<h2>📚 Manage Books</h2>
+
+<div class="success" *ngIf="message">{{ message }}</div>
+<div class="error" *ngIf="error">{{ error }}</div>
+
+<div *ngIf="loading">Loading books...</div>
+
+<table >
+  <tr>
+    <th>#</th>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Category</th>
+    <th>File</th>
+     <th>Edit</th>
+    <th>Delete</th>
+  </tr>
+
+  <tr *ngFor="let book of books; index as i">
+    <td>{{ i + 1 }}</td>
+    <td>{{ book.title }}</td>
+    <td>{{ book.author }}</td>
+    <td>{{ book.category }}</td>
+    
+    <td>
+      <a [href]="'http://localhost:3000' + book.fileUrl" target="_blank">
+        View
+      </a>
+    </td>
+    <td> 
+      <button type="button" class="btn btn-success" (click)="startEdit(book)">
+        Edit
+      </button>
+    </td>   
+    <td> 
+      <button type="button" class="delete-btn" [disabled]="deletingIds.has(book._id)" (click)="deleteBook(book._id)">
+        {{ deletingIds.has(book._id) ? 'Deleting...' : 'Delete' }}
+      </button>
+    </td>   
+
+  </tr>
+  <div *ngIf="!loading && books.length === 0">
+    No books uploaded
+  </div>
+</table>

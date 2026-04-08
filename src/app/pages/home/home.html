@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Library Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="search-section">
+            <h1 style="margin-top: 100px;">Categories</h1>
+            
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card" (click)="getbooks()" style="cursor: pointer;">
+                <h3>BCA</h3>
+            </div>
+            <div class="stat-card" (click)="getbcom()" style="cursor: pointer;">
+                <h3>B.COM</h3>
+            </div>
+            <div class="stat-card" (click)="getmca()" style="cursor: pointer;"> 
+                <h3>MCA</h3>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

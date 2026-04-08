@@ -1,0 +1,201 @@
+/* Container styling */
+:host {
+  display: block;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #333;
+}
+
+/* Upload Card Styling */
+.upload-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f7;
+  margin-bottom: 3rem;
+  transition: transform 0.3s ease;
+}
+
+.upload-card h2 {
+  margin-top: 0;
+  color: #1a73e8;
+  font-weight: 600;
+  border-bottom: 2px solid #f0f4f8;
+  padding-bottom: 1rem;
+}
+
+/* Form Elements */
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1.5px solid #dce4ec;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-sizing: border-box; /* Ensures padding doesn't break width */
+}
+
+input:focus, 
+textarea:focus, 
+select:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.1);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* File Input Styling */
+input[type="file"] {
+  margin: 15px 0;
+  font-size: 13px;
+  color: #5f6368;
+}
+
+.file-inputs {
+  margin: 20px 0;
+}
+
+.file-input-group {
+  margin-bottom: 15px;
+}
+
+.file-input-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.file-input-group input[type="file"] {
+  margin: 0;
+}
+
+/* Feedback Messages */
+.error, .success {
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.error {
+  background: #fdf2f2;
+  color: #d93025;
+  border-left: 4px solid #d93025;
+}
+
+.success {
+  background: #e6f4ea;
+  color: #1e7e34;
+  border-left: 4px solid #1e7e34;
+}
+
+/* Button Logic */
+button {
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  margin-right: 10px;
+}
+
+/* Primary Action (Upload/Update) */
+button:first-of-type:not(.book-card button) {
+  background-color: #1a73e8;
+  color: white;
+}
+
+button:first-of-type:hover:not(:disabled) {
+  background-color: #1557b0;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Cancel Button */
+button:nth-of-type(2) {
+  background-color: #f1f3f4;
+  color: #3c4043;
+}
+
+button:nth-of-type(2):hover {
+  background-color: #e8eaed;
+}
+
+/* Book List Grid */
+.book-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ebebeb;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  transition: box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.book-card h3 {
+  margin: 0 0 5px 0;
+  color: #202124;
+}
+
+.book-card p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: #5f6368;
+}
+
+/* Action Buttons inside Cards */
+.book-card button {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.book-card button:first-of-type {
+  background-color: #fff;
+  border: 1px solid #1a73e8;
+  color: #1a73e8;
+}
+
+.book-card button:last-of-type {
+  background-color: #fff;
+  border: 1px solid #d93025;
+  color: #d93025;
+}
+
+.book-card button:last-of-type:hover {
+  background-color: #d93025;
+  color: white;
+}
+
+/* Separator */
+hr {
+  border: 0;
+  height: 1px;
+  background: #e0e0e0;
+  margin: 3rem 0;
+}

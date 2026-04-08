@@ -1,0 +1,144 @@
+
+        :root {
+            --primary: #6366f1;
+            --bg-color: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* 2. Page Layout Container */
+        .wrapper {
+            max-width: 1100px;
+            margin: 80px auto; /* FIXED: Massive top margin so content isn't hidden */
+            padding: 0 20px;
+        }
+
+        /* 3. Search Bar Section */
+        .search-section {
+            position: relative;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .search-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .input-wrapper {
+            position: relative;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px 30px; /* More padding so words aren't cramped */
+            font-size: 1.1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        /* 4. Results Dropdown */
+        .dropdown-list {
+            position: absolute;
+            top: 110%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            z-index: 100;
+            overflow: hidden;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        .dropdown-item {
+            padding: 15px 25px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .dropdown-item h6 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .dropdown-item small {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* 5. Course Cards Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        /* 6. Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .wrapper { margin: 40px auto; }
+            .search-section h1 { font-size: 1.8rem; }
+            .form-control { padding: 14px 20px; font-size: 1rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }

@@ -1,0 +1,44 @@
+<div class="contact-container">
+  <h2>Contact Messages</h2>
+  
+  <!-- Error -->
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+  
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Loading messages...
+  </div>
+  
+  <!-- No Messages -->
+  <div *ngIf="!loading && !error && contact.length === 0" class="no-data">
+    No contact messages found
+  </div>
+  
+  <!-- Messages Table -->
+  <table *ngIf="!loading && !error && contact.length > 0" class="contact-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let msg of contact; let i = index">
+        <td>{{ msg.name }}</td>
+        <td>{{ msg.email }}</td>
+        <td>{{ msg.message }}</td>
+        <td>{{ msg.createdAt | date:'short' }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="deleteMessage(msg._id, i)">
+             Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

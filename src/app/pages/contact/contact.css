@@ -1,0 +1,90 @@
+/* 1. Container Styling */
+.contact-box {
+    max-width: 500px;
+    margin: 100px auto; /* Provides space from the navbar */
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.contact-box h2 {
+    font-size: 2rem;
+    color: #1e293b;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+/* 2. Form Elements */
+.contact-box input, 
+.contact-box textarea {
+    width: 100%;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #f8fafc;
+}
+
+/* 3. Textarea Specifics */
+.contact-box textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* 4. Focus State */
+.contact-box input:focus, 
+.contact-box textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* 5. Readonly Style (For the Email) */
+.contact-box input[readonly] {
+    background-color: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+    border-style: dashed; /* Shows it's a fixed field */
+}
+
+/* 6. Professional Send Button */
+.contact-box button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s transform;
+}
+
+.contact-box button:hover {
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+    transform: translateY(-2px);
+}
+
+.contact-box button:active {
+    transform: scale(0.98);
+}
+
+/* 7. Mobile Responsiveness */
+@media (max-width: 600px) {
+    .contact-box {
+        margin: 60px 20px;
+        padding: 25px;
+    }
+    
+    .contact-box h2 {
+        font-size: 1.6rem;
+    }
+}

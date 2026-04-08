@@ -1,0 +1,21 @@
+<h2>Admin Dashboard</h2>
+
+
+<div *ngIf="stats" class="stats-grid">
+
+  <div class="stat-card clickable" (click)="getUsers()">
+    <h3>Total Users</h3>
+    <p>{{ stats?.users }}</p>
+  </div>
+
+  <div class="stat-card clickable" (click)="getBooks()">
+    <h3>Total Books</h3>
+    <p>{{ stats?.books }}</p>
+  </div>
+
+  <div class="stat-card clickable" (click)="getUsers()">
+    <h3>Total Admins</h3>
+    <p>{{ stats?.admins }}</p>
+  </div>
+
+</div>

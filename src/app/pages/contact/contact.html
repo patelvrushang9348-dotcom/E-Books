@@ -1,0 +1,31 @@
+<div class="contact-box">
+
+<h2>Contact Us</h2>
+
+<input
+type="text"
+[(ngModel)]="name"
+placeholder="Enter The name"
+>
+
+
+<input
+type="email"
+[(ngModel)]="email"
+readonly
+>
+
+
+<textarea
+placeholder="Enter your query"
+[(ngModel)]="message"
+></textarea>
+
+
+<button (click)="sendQuery()">
+
+Send Query
+
+</button>
+
+</div>

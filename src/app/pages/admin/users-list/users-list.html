@@ -1,0 +1,67 @@
+<h2>All Users</h2>
+
+<!-- LOADING -->
+<div *ngIf="loading">
+  Loading users...
+</div>
+
+
+
+<!-- USERS TABLE -->
+<table *ngIf="!loading && users.length > 0" class="users-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let user of users; index as i">
+      <td>{{ i + 1 }}</td>
+      <td>{{ user.name }}</td>
+      <td>{{ user.email }}</td>
+      <td>
+        <span [class.admin]="user.role === 'admin'">
+          {{ user.role }}
+        </span>
+      </td>
+      <td>
+       <button class="btn btn-danger" (click)="openDeleteModal(user._id)">Delete</button>
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- SUCCESS MESSAGE -->
+<div class="toast success" *ngIf="successMessage">
+  {{ successMessage }}
+</div>
+
+<!-- ERROR MESSAGE -->
+<div class="toast error" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-overlay" *ngIf="showConfirm">
+  <div class="modal-box">
+    <h3>Delete User?</h3>
+    <p>This action cannot be undone.</p> 
+
+    <div class="modal-actions">
+      <button class="btn cancel" (click)="closeModal()">Cancel</button>
+      <button class="btn delete" (click)="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div> 
+
+
+
+<!-- NO USERS -->
+<div *ngIf="!loading && users.length === 0">
+  No users found
+</div>
